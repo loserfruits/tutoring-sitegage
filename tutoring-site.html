@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathBoost — Free Grade 8 Tutoring</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e17;
+    --surface: #1a1828;
+    --card: #231f35;
+    --accent1: #ff6b6b;
+    --accent2: #ffd93d;
+    --accent3: #6bcb77;
+    --accent4: #4d96ff;
+    --accent5: #c77dff;
+    --text: #fffffe;
+    --muted: #a8a4c0;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: .4;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(15,14,23,.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .logo { font-family: 'Fredoka One', cursive; font-size: 1.8rem; background: linear-gradient(90deg, var(--accent2), var(--accent1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px; }
+  .nav-tag { background: var(--accent3); color: #0f0e17; font-size: .75rem; font-weight: 900; padding: 4px 12px; border-radius: 50px; letter-spacing: .5px; text-transform: uppercase; }
+  .nav-cta { background: var(--accent1); color: #fff; border: none; padding: 10px 24px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .95rem; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,107,107,.4); }
+  .hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 5%; overflow: hidden; }
+  .hero-blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .18; pointer-events: none; animation: drift 8s ease-in-out infinite alternate; }
+  .hero-blob.b1 { width: 500px; height: 500px; background: var(--accent4); top: -100px; left: -100px; }
+  .hero-blob.b2 { width: 400px; height: 400px; background: var(--accent1); bottom: -80px; right: -80px; animation-delay: -3s; }
+  .hero-blob.b3 { width: 300px; height: 300px; background: var(--accent5); top: 40%; left: 55%; animation-delay: -5s; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,20px) scale(1.08); } }
+  .hero-badge { display: inline-block; background: rgba(255,217,61,.12); border: 1px solid rgba(255,217,61,.3); color: var(--accent2); font-size: .85rem; font-weight: 800; padding: 6px 18px; border-radius: 50px; margin-bottom: 24px; letter-spacing: .5px; animation: fadeSlide .6s ease both; }
+  .hero h1 { font-family: 'Fredoka One', cursive; font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1.1; margin-bottom: 22px; animation: fadeSlide .6s .1s ease both; }
+  .hero h1 span { color: var(--accent2); }
+  .hero p { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--muted); max-width: 560px; line-height: 1.7; margin-bottom: 40px; animation: fadeSlide .6s .2s ease both; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; animation: fadeSlide .6s .3s ease both; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent1), #ff8c42); color: #fff; border: none; padding: 16px 36px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.1rem; cursor: pointer; transition: transform .15s, box-shadow .15s; box-shadow: 0 8px 30px rgba(255,107,107,.3); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,107,107,.45); }
+  .btn-secondary { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid rgba(255,255,255,.15); padding: 16px 36px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: background .2s; }
+  .btn-secondary:hover { background: rgba(255,255,255,.1); }
+  .floating-math { position: absolute; font-family: 'Fredoka One', cursive; pointer-events: none; opacity: .07; font-size: 2.5rem; animation: floatUp 6s ease-in-out infinite; }
+  @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+  .stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; padding: 40px 5%; background: var(--surface); border-top: 1px solid rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.05); }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Fredoka One', cursive; font-size: 2.4rem; background: linear-gradient(135deg, var(--accent2), var(--accent1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: .9rem; color: var(--muted); font-weight: 700; margin-top: 4px; }
+  .section { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: .8rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--accent4); margin-bottom: 12px; }
+  .section-title { font-family: 'Fredoka One', cursive; font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 16px; }
+  .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; line-height: 1.7; margin-bottom: 48px; }
+  .topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+  .topic-card { background: var(--card); border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius); padding: 26px 20px; text-align: center; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .topic-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+  .topic-icon { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+  .topic-name { font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
+  .topic-desc { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+  .topic-card:nth-child(1) { border-color: rgba(255,107,107,.3); } .topic-card:nth-child(1):hover { border-color: var(--accent1); box-shadow: 0 16px 40px rgba(255,107,107,.2); }
+  .topic-card:nth-child(2) { border-color: rgba(255,217,61,.3); } .topic-card:nth-child(2):hover { border-color: var(--accent2); box-shadow: 0 16px 40px rgba(255,217,61,.2); }
+  .topic-card:nth-child(3) { border-color: rgba(107,203,119,.3); } .topic-card:nth-child(3):hover { border-color: var(--accent3); box-shadow: 0 16px 40px rgba(107,203,119,.2); }
+  .topic-card:nth-child(4) { border-color: rgba(77,150,255,.3); } .topic-card:nth-child(4):hover { border-color: var(--accent4); box-shadow: 0 16px 40px rgba(77,150,255,.2); }
+  .topic-card:nth-child(5) { border-color: rgba(199,125,255,.3); } .topic-card:nth-child(5):hover { border-color: var(--accent5); box-shadow: 0 16px 40px rgba(199,125,255,.2); }
+  .topic-card:nth-child(6) { border-color: rgba(255,107,107,.3); } .topic-card:nth-child(6):hover { border-color: var(--accent1); }
+  .topic-card:nth-child(7) { border-color: rgba(255,217,61,.3); } .topic-card:nth-child(7):hover { border-color: var(--accent2); }
+  .topic-card:nth-child(8) { border-color: rgba(77,150,255,.3); } .topic-card:nth-child(8):hover { border-color: var(--accent4); }
+  .how-section { background: var(--surface); padding: 80px 5%; }
+  .how-inner { max-width: 1100px; margin: 0 auto; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-top: 48px; }
+  .step { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 30px; background: var(--card); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.06); }
+  .step-num { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-family: 'Fredoka One', cursive; font-size: 1.3rem; }
+  .step:nth-child(1) .step-num { background: rgba(255,107,107,.15); color: var(--accent1); }
+  .step:nth-child(2) .step-num { background: rgba(255,217,61,.15); color: var(--accent2); }
+  .step:nth-child(3) .step-num { background: rgba(107,203,119,.15); color: var(--accent3); }
+  .step:nth-child(4) .step-num { background: rgba(77,150,255,.15); color: var(--accent4); }
+  .step h3 { font-weight: 800; font-size: 1.05rem; }
+  .step p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+  #signup { padding: 80px 5%; max-width: 780px; margin: 0 auto; }
+  .form-card { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 24px; padding: 48px 40px; position: relative; overflow: hidden; }
+  .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4)); }
+  .form-title { font-family: 'Fredoka One', cursive; font-size: 2rem; margin-bottom: 6px; }
+  .form-sub { color: var(--muted); font-size: .95rem; margin-bottom: 36px; }
+  .form-group { margin-bottom: 22px; }
+  label { display: block; font-weight: 800; font-size: .88rem; margin-bottom: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  input[type="text"], input[type="email"], textarea { width: 100%; background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.1); border-radius: 12px; padding: 13px 16px; color: var(--text); font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 600; transition: border-color .2s, box-shadow .2s; outline: none; }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.25); }
+  input:focus, textarea:focus { border-color: var(--accent4); box-shadow: 0 0 0 3px rgba(77,150,255,.2); }
+  .topics-label { font-weight: 800; font-size: .88rem; margin-bottom: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; display: block; }
+  .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 26px; }
+  .checkbox-item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.04); border: 1.5px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color .2s, background .2s; user-select: none; }
+  .checkbox-item:hover { background: rgba(255,255,255,.07); }
+  .checkbox-item.checked { border-color: var(--accent4); background: rgba(77,150,255,.1); }
+  .checkbox-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent4); cursor: pointer; flex-shrink: 0; }
+  .checkbox-item .cb-label { font-weight: 700; font-size: .9rem; }
+  .checkbox-item .cb-icon { font-size: 1.2rem; }
+  .submit-btn { width: 100%; background: linear-gradient(135deg, var(--accent4), var(--accent5)); color: #fff; border: none; padding: 18px; border-radius: 14px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.1rem; cursor: pointer; transition: transform .15s, box-shadow .15s; box-shadow: 0 8px 30px rgba(77,150,255,.3); margin-top: 8px; }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(77,150,255,.45); }
+  .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+  .success-msg { display: none; text-align: center; padding: 40px 20px; }
+  .success-msg .success-icon { font-size: 4rem; margin-bottom: 16px; }
+  .success-msg h3 { font-family: 'Fredoka One', cursive; font-size: 2rem; margin-bottom: 10px; color: var(--accent3); }
+  .success-msg p { color: var(--muted); font-size: 1rem; line-height: 1.7; }
+  footer { text-align: center; padding: 40px 5%; border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); font-size: .88rem; }
+  footer span { color: var(--accent2); }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) {
+    .form-card { padding: 32px 22px; }
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .nav-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">MathBoost 🚀</div>
+  <div class="nav-tag">100% Free</div>
+  <button class="nav-cta" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Get Tutoring</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+  <span class="floating-math" style="top:15%;left:8%;animation-delay:0s">x²</span>
+  <span class="floating-math" style="top:25%;right:10%;animation-delay:-2s">√</span>
+  <span class="floating-math" style="bottom:25%;left:12%;animation-delay:-4s">π</span>
+  <span class="floating-math" style="bottom:20%;right:8%;animation-delay:-1s">∑</span>
+  <span class="floating-math" style="top:60%;left:5%;animation-delay:-3s">a²+b²</span>
+  <span class="floating-math" style="top:10%;right:20%;animation-delay:-5s">÷</span>
+  <div class="hero-badge">✨ Free for All Grade 8 Students</div>
+  <h1>Math Made Easy.<br><span>Finally.</span></h1>
+  <p>Struggling with algebra, exponents, or the Pythagorean theorem? Get free one-on-one tutoring — designed just for Grade 8 students like you!</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Sign Up for Free →</button>
+    <button class="btn-secondary" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">See Topics 📚</button>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free Forever</div></div>
+  <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Math Topics</div></div>
+  <div class="stat"><div class="stat-num">Gr. 8</div><div class="stat-label">Curriculum Aligned</div></div>
+  <div class="stat"><div class="stat-num">1-on-1</div><div class="stat-label">Personal Tutoring</div></div>
+</div>
+
+<section class="section" id="topics">
+  <div class="section-label">📖 What We Cover</div>
+  <h2 class="section-title">Topics You'll Master</h2>
+  <p class="section-sub">From tricky algebra to geometry and beyond — we cover all the Grade 8 math you need to succeed.</p>
+  <div class="topics-grid">
+    <div class="topic-card"><span class="topic-icon">🔣</span><div class="topic-name">Algebra</div><div class="topic-desc">Solve equations, work with variables and expressions</div></div>
+    <div class="topic-card"><span class="topic-icon">⚡</span><div class="topic-name">Exponents</div><div class="topic-desc">Powers, roots, scientific notation & exponent rules</div></div>
+    <div class="topic-card"><span class="topic-icon">📐</span><div class="topic-name">Pythagorean Theorem</div><div class="topic-desc">Right triangles, a² + b² = c² and real-world problems</div></div>
+    <div class="topic-card"><span class="topic-icon">📊</span><div class="topic-name">Linear Relations</div><div class="topic-desc">Graphing lines, slope, y-intercept & rate of change</div></div>
+    <div class="topic-card"><span class="topic-icon">🔢</span><div class="topic-name">Integers & Fractions</div><div class="topic-desc">Operations with negative numbers and fractions</div></div>
+    <div class="topic-card"><span class="topic-icon">📏</span><div class="topic-name">Geometry</div><div class="topic-desc">Area, perimeter, volume and surface area</div></div>
+    <div class="topic-card"><span class="topic-icon">🎲</span><div class="topic-name">Probability</div><div class="topic-desc">Experimental & theoretical probability, data analysis</div></div>
+    <div class="topic-card"><span class="topic-icon">🧩</span><div class="topic-name">Other Topics</div><div class="topic-desc">Ask about any Grade 8 math topic — we've got you!</div></div>
+  </div>
+</section>
+
+<div class="how-section">
+  <div class="how-inner">
+    <div class="section-label">🛠️ The Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Sign Up Free</h3><p>Fill out the short form below and choose the math topics you need help with.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>We Reach Out</h3><p>Your tutor will contact you to schedule a session at a time that works for you.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Learn Together</h3><p>Work through problems, ask questions, and actually understand the math.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Watch Grades Rise 🎉</h3><p>Go into tests feeling confident. No stress, no confusion — just results.</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="signup">
+  <div class="form-card">
+    <div id="form-content">
+      <div class="form-title">Sign Up for Free Tutoring 🎓</div>
+      <div class="form-sub">Takes less than 2 minutes. No payment. No tricks. Just math help.</div>
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="e.g. Alex Johnson">
+      </div>
+      <div class="form-group">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="school">School Name (Optional)</label>
+        <input type="text" id="school" placeholder="e.g. Westview Middle School">
+      </div>
+      <div class="form-group">
+        <label for="struggle">What's giving you the most trouble? (Optional)</label>
+        <textarea id="struggle" rows="3" placeholder="e.g. I don't understand how to isolate variables in algebra..." style="resize:vertical;"></textarea>
+      </div>
+      <span class="topics-label">📚 Which topics do you want help with? (Select all that apply)</span>
+      <div class="checkbox-grid">
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Algebra" onchange="syncCheck(this)"><span class="cb-icon">🔣</span><span class="cb-label">Algebra</span></label>
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Exponents" onchange="syncCheck(this)"><span class="cb-icon">⚡</span><span class="cb-label">Exponents</span></label>
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Pythagorean Theorem" onchange="syncCheck(this)"><span class="cb-icon">📐</span><span class="cb-label">Pythagorean Theorem</span></label>
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Linear Relations" onchange="syncCheck(this)"><span class="cb-icon">📊</span><span class="cb-label">Linear Relations</span></label>
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Integers & Fractions" onchange="syncCheck(this)"><span class="cb-icon">🔢</span><span class="cb-label">Integers & Fractions</span></label>
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Geometry" onchange="syncCheck(this)"><span class="cb-icon">📏</span><span class="cb-label">Geometry</span></label>
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Probability" onchange="syncCheck(this)"><span class="cb-icon">🎲</span><span class="cb-label">Probability</span></label>
+        <label class="checkbox-item"><input type="checkbox" name="topics" value="Other" onchange="syncCheck(this)"><span class="cb-icon">🧩</span><span class="cb-label">Other / Not Sure</span></label>
+      </div>
+      <button class="submit-btn" id="submit-btn" onclick="submitForm()">🚀 Send My Sign-Up Request</button>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon">🎉</div>
+      <h3>You're all signed up!</h3>
+      <p>Your tutoring request has been sent!<br>Expect to hear back within <strong>1–2 days</strong>.<br><br>In the meantime, keep working hard — you've got this! 💪</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Made with ❤️ for Grade 8 students · <span>MathBoost Tutoring</span> · 100% Free, Always</p>
+</footer>
+
+<script>
+  function syncCheck(cb) {
+    const label = cb.closest('.checkbox-item');
+    if (cb.checked) label.classList.add('checked');
+    else label.classList.remove('checked');
+  }
+
+  async function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const school = document.getElementById('school').value.trim();
+    const struggle = document.getElementById('struggle').value.trim();
+    const selectedTopics = [...document.querySelectorAll('input[name="topics"]:checked')].map(cb => cb.value);
+
+    if (!name) { alert('Please enter your name!'); return; }
+    if (!email || !email.includes('@')) { alert('Please enter a valid email address!'); return; }
+    if (selectedTopics.length === 0) { alert('Please select at least one topic you want help with!'); return; }
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = '✉️ Sending...';
+
+    const subject = encodeURIComponent('New Tutoring Sign-Up: ' + name);
+    const body = encodeURIComponent(
+      'MATHBOOST — NEW TUTORING REQUEST\n' +
+      '=====================================\n\n' +
+      'Student Name:   ' + name + '\n' +
+      'Student Email:  ' + email + '\n' +
+      'School:         ' + (school || 'Not provided') + '\n\n' +
+      'Topics Requested:\n' + selectedTopics.map(t => '  • ' + t).join('\n') + '\n\n' +
+      'What they are struggling with:\n' + (struggle || 'Not specified') + '\n\n' +
+      '=====================================\n' +
+      'Sent via MathBoost Tutoring Website'
+    );
+
+    window.location.href = 'mailto:awadmujtaba06@gmail.com?subject=' + subject + '&body=' + body;
+
+    try {
+      const fd = new FormData();
+      fd.append('name', name);
+      fd.append('email', email);
+      fd.append('school', school || 'Not provided');
+      fd.append('topics', selectedTopics.join(', '));
+      fd.append('struggle', struggle || 'Not specified');
+      fd.append('_subject', 'New Tutoring Sign-Up: ' + name);
+      fd.append('_captcha', 'false');
+      await fetch('https://formsubmit.co/awadmujtaba06@gmail.com', { method: 'POST', body: fd });
+    } catch (_) {}
+
+    setTimeout(() => {
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }, 800);
+  }
+</script>
+</body>
+</html>
